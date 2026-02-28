@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>robot 1 — Urban Helmet | my brand</title>
+  <style>
+    :root{
+      --bg:#0b0c0f;
+      --card:#12141a;
+      --text:#e9e9ef;
+      --muted:#a8adbd;
+      --line:rgba(255,255,255,0.10);
+      --accent:#e9e9ef;
+      --max:1100px;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(900px 600px at 20% 0%, rgba(255,255,255,0.06), transparent 60%),
+                  radial-gradient(900px 600px at 80% 20%, rgba(255,255,255,0.04), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 60px;}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      position:sticky; top:0; padding:14px 0; backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,12,15,0.85), rgba(11,12,15,0.20));
+      border-bottom:1px solid var(--line);
+      z-index:20;
+    }
+    .brand{
+      display:flex; flex-direction:column; gap:2px;
+    }
+    .brand b{letter-spacing:0.08em; text-transform:uppercase; font-size:12px; color:var(--muted)}
+    .brand span{font-size:14px}
+    .pill{
+      border:1px solid var(--line);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap:22px;
+      padding:26px 0 10px;
+      align-items:center;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+    }
+    .hero h1{
+      margin:0;
+      font-size:48px;
+      line-height:1.05;
+      letter-spacing:-0.02em;
+    }
+    .hero p{
+      margin:14px 0 0;
+      color:var(--muted);
+      line-height:1.65;
+      max-width:58ch;
+    }
+    .cta{
+      display:flex; gap:12px; margin-top:18px; flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:12px;
+      border:1px solid var(--line);
+      text-decoration:none;
+      font-size:14px;
+    }
+    .btn.primary{background:rgba(255,255,255,0.10)}
+    .meta{
+      margin-top:18px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      color:var(--muted); font-size:12px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    .card img{width:100%; display:block}
+    .card .cap{
+      padding:12px 14px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.5;
+    }
+
+    /* SECTIONS */
+    section{margin-top:28px}
+    .grid{
+      display:grid; gap:14px;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+    }
+    .box{
+      padding:16px 16px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background: rgba(255,255,255,0.03);
+    }
+    h2{
+      margin:0 0 10px;
+      font-size:18px;
+      letter-spacing:0.02em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    ul{margin:0; padding-left:18px; color:var(--text); line-height:1.7}
+    .muted{color:var(--muted)}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+    }
+    td{
+      border-top:1px solid var(--line);
+      padding:10px 0;
+      vertical-align:top;
+    }
+    td:first-child{color:var(--muted); width:38%}
+    .warn{
+      display:inline-block;
+      margin-top:10px;
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px dashed rgba(255,255,255,0.22);
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.5;
+      background: rgba(255,255,255,0.03);
+    }
+    footer{
+      margin-top:34px;
+      padding-top:18px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+    }
+    .tag{
+      display:inline-block;
+      padding:6px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+      margin-right:8px;
+      margin-top:8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <b>my brand</b>
+        <span>robot 1 — Urban Helmet</span>
+      </div>
+      <div class="pill">Target: 12–15 • School commute • €100–€150</div>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <h1>robot 1</h1>
+        <p>
+          Urban helmet concept for ages <b>12–15</b>, designed for daily school commuting.
+          Focus: <b>lightweight carry</b>, <b>fast on/off</b>, and <b>durability</b>.
+        </p>
+
+        <div class="cta">
+          <a class="btn primary" href="#features">See key features</a>
+          <a class="btn" href="#specs">View specifications</a>
+          <a class="btn" href="#limits">Limitations</a>
+        </div>
+
+        <div class="meta">
+          <span class="tag">Category: Urban helmet</span>
+          <span class="tag">Price: €100–€150</span>
+          <span class="tag">Status: Concept (2026)</span>
+        </div>
+
+        <div class="warn">
+          <b>TBD fields:</b> UVP headline/support text, manufacturing process, housing material, validated dimensions/weight,
+          and whether “Wi-Fi” is a real feature (not visible in the current visuals).
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="slide_3.png" alt="robot 1 render" />
+        <div class="cap">Main render (concept visual). Replace with final hero render when available.</div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section id="features" class="grid">
+      <div class="box">
+        <h2>Value Proposition (TBD)</h2>
+        <p class="muted" style="margin:0; line-height:1.65">
+          <b>UVP headline (max 12 words):</b> TBD<br/>
+          <b>UVP support (max 60 words):</b> TBD
+        </p>
+        <div class="warn">
+          Replace this block with final UVP copy. Avoid generic text and avoid claims you cannot support.
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Key Features</h2>
+        <ul>
+          <li><b>Double D-ring strap</b> retention (as shown in the feature slide).</li>
+          <li><b>Compact shell silhouette</b> focused on urban use.</li>
+          <li><b>Concept option:</b> connectivity module (TBD) — only if you can justify hardware placement and purpose.</li>
+        </ul>
+        <div class="warn">
+          If “Wi-Fi” is kept, specify: purpose, UI, antenna placement, power source, and user benefit.
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="grid">
+      <div class="card">
+        <img src="slide_2.png" alt="Sketch exploration" />
+        <div class="cap">Sketch exploration — multiple views and proportion studies.</div>
+      </div>
+
+      <div class="card">
+        <img src="slide_4.png" alt="Feature: Double D-ring" />
+        <div class="cap">Feature focus — Double D-ring strap detail (safety-oriented retention).</div>
+      </div>
+    </section>
+
+    <!-- BENEFITS + SPECS -->
+    <section class="grid">
+      <div class="box">
+        <h2>Benefits (rewrite as measurable)</h2>
+        <ul>
+          <li><b>Portable:</b> TBD (define size class and carry method).</li>
+          <li><b>Fast:</b> TBD (define “fast” as seconds to put on / remove).</li>
+          <li><b>Durable:</b> TBD (define materials and test type or intended abuse scenario).</li>
+        </ul>
+        <div class="warn">
+          Replace “portable/fast/durable” with measurable statements (units, seconds, grams, test conditions).
+        </div>
+      </div>
+
+      <div class="box" id="specs">
+        <h2>Technical Specifications</h2>
+        <table>
+          <tr><td>Target user</td><td>12–15, school commuting (urban)</td></tr>
+          <tr><td>Price range</td><td>€100–€150</td></tr>
+          <tr><td>Dimensions</td><td><b>TBD</b> (input “200×200×10 mm” is not credible for a helmet)</td></tr>
+          <tr><td>Weight</td><td>150 g (TBD — verify against target and size)</td></tr>
+          <tr><td>Retention system</td><td>Double D-ring strap</td></tr>
+          <tr><td>Housing material</td><td><b>TBD</b> (e.g., PC/ABS shell + EPS liner)</td></tr>
+          <tr><td>Manufacturing</td><td><b>TBD</b> (e.g., injection moulded shell, EPS liner moulding)</td></tr>
+          <tr><td>Connectivity</td><td><b>TBD</b> (“Wi-Fi” only if justified; otherwise remove)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- LIMITATIONS -->
+    <section id="limits" class="box">
+      <h2>Limitations (mandatory)</h2>
+      <ul>
+        <li>No certified safety testing performed (standards not validated).</li>
+        <li>Final materials, liner specification, and size range (S/M/L) not defined.</li>
+        <li>Connectivity feature (Wi-Fi) not supported by current visual/UX evidence.</li>
+      </ul>
+      <div class="warn">
+        Keep limitations honest. This increases credibility in a commercial page for concept work.
+      </div>
+    </section>
+
+    <footer>
+      <b>robot 1</b> is a concept presentation for Class 07. Replace TBD fields with final project data before public release.
+      <br/>Files expected in the same folder: <code>slide_2.png</code>, <code>slide_3.png</code>, <code>slide_4.png</code>.
+    </footer>
+  </div>
+</body>
+</html>
